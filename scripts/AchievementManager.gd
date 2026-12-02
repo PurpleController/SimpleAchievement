@@ -281,6 +281,7 @@ func _save_data():
 	)
 	
 	if file == null:
+		printerr("Failed to save achievements: %s" % error_string(FileAccess.get_open_error()))
 		return
 
 	file.store_var(
@@ -305,6 +306,7 @@ func _load_data():
 	)
 
 	if file == null:
+		printerr("Failed to load achievements: %s" % error_string(FileAccess.get_open_error()))
 		return
 
 	var data = file.get_var()
