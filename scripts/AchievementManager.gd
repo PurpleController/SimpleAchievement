@@ -38,7 +38,7 @@ func register(
 	description: String,
 	icon := "",
 	required: int = 1
-):
+) -> void:
 	achievements[id] = {
 		"id": id,
 		"name": name,
@@ -48,7 +48,7 @@ func register(
 	}
 
 
-func unlock(id: String):
+func unlock(id: String) -> void:
 	if unlocked.has(id):
 		return
 	
@@ -65,13 +65,13 @@ func unlock(id: String):
 		_show_next()
 
 
-func unlockachievement(id: String):
+func unlockachievement(id: String) -> void:
 	unlock(id)
 
 func progressachievement(
 	id: String,
 	add_amount: int
-):
+) -> void:
 	if unlocked.has(id):
 		return
 
@@ -157,8 +157,7 @@ func reset():
 
 	_save_data()
 
-func _show_next():
-
+func _show_next() -> void:
 	if _queue.is_empty():
 		_showing = false
 		return
@@ -179,10 +178,10 @@ func _show_next():
 	)
 
 
-func _popup_finished():
+func _popup_finished() -> void:
 	_show_next()
 
-func _create_popup():
+func _create_popup() -> void:
 	if is_instance_valid(_popup):
 		return
 
@@ -201,8 +200,7 @@ func _create_popup():
 	_popup.visible = false
 
 
-func _load_achievements():
-
+func _load_achievements() -> void:
 	if not FileAccess.file_exists(
 		ACHIEVEMENTS_PATH
 	):
@@ -271,7 +269,7 @@ func _load_achievements():
 			)
 
 
-func _save_data():
+func _save_data() -> void:
 	if not _modified:
 		return
 	
@@ -294,7 +292,7 @@ func _save_data():
 	file.close()
 	_modified = false
 
-func _load_data():
+func _load_data() -> void:
 	if not FileAccess.file_exists(
 		SAVE_PATH
 	):
