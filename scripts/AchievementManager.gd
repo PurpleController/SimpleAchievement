@@ -291,6 +291,7 @@ func _save_data():
 	)
 	
 	file.close()
+	_modified = false
 
 func _load_data():
 	if not FileAccess.file_exists(
