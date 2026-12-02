@@ -7,17 +7,30 @@ var achievements: Dictionary = {}
 var unlocked: Dictionary = {}
 var progress: Dictionary = {}
 
+var _modified := false
+var _save_timer := Timer.new()
+
 var _queue: Array[String] = []
 var _showing := false
 var _popup: CanvasLayer
-
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_load_achievements()
 	_load_data()
 	_create_popup()
+	_setup_save_timer()
+	
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_save_data()
 
+func _setup_save_timer() -> void:
+	_save_timer.one_shot = false
+	_save_timer.wait_time = 15
+	_save_timer.timeout.connect(_save_data)
+	add_child(_save_timer)
+	_save_timer.start()
 
 func register(
 	id: String,
@@ -36,18 +49,16 @@ func register(
 
 
 func unlock(id: String):
-
 	if unlocked.has(id):
 		return
-
+	
 	if not achievements.has(id):
 		push_warning("Achievement '%s' not registered" % id)
 		return
-
+	
 	unlocked[id] = true
-
-	_save_data()
-
+	_modified = true
+	
 	_queue.append(id)
 
 	if not _showing:
@@ -57,12 +68,10 @@ func unlock(id: String):
 func unlockachievement(id: String):
 	unlock(id)
 
-
 func progressachievement(
 	id: String,
 	add_amount: int
 ):
-
 	if unlocked.has(id):
 		return
 
@@ -85,14 +94,12 @@ func progressachievement(
 	)
 
 	current += add_amount
-
 	progress[id] = current
-
-	_save_data()
-
+	
+	_modified = true
+	
 	if current >= required:
 		unlock(id)
-
 
 func getachievementprogress(
 	id: String
@@ -105,38 +112,32 @@ func getachievementprogress(
 		)
 	)
 
-
 func is_unlocked(
 	id: String
 ) -> bool:
-
 	return unlocked.has(id)
 
 
 func getall() -> Dictionary:
-
 	var result: Dictionary = {}
-
+	
 	for id in achievements:
-
 		result[id] = achievements[id].duplicate()
-
+		
 		result[id]["goal"] = int(
 			achievements[id].get(
 				"required",
 				1
 			)
 		)
-
+	
 	return result
 
 
 func getsavedata() -> Dictionary:
-
 	var result: Dictionary = {}
-
+	
 	for id in achievements:
-
 		result[id] = {
 			"unlocked": unlocked.has(id),
 			"progress": int(
@@ -151,12 +152,10 @@ func getsavedata() -> Dictionary:
 
 
 func reset():
-
 	unlocked.clear()
 	progress.clear()
 
 	_save_data()
-
 
 func _show_next():
 
@@ -181,12 +180,9 @@ func _show_next():
 
 
 func _popup_finished():
-
 	_show_next()
 
-
 func _create_popup():
-
 	if is_instance_valid(_popup):
 		return
 
@@ -276,12 +272,14 @@ func _load_achievements():
 
 
 func _save_data():
-
+	if not _modified:
+		return
+	
 	var file = FileAccess.open(
 		SAVE_PATH,
 		FileAccess.WRITE
 	)
-
+	
 	if file == null:
 		return
 
@@ -291,12 +289,10 @@ func _save_data():
 			"progress": progress
 		}
 	)
-
+	
 	file.close()
 
-
 func _load_data():
-
 	if not FileAccess.file_exists(
 		SAVE_PATH
 	):
@@ -313,7 +309,6 @@ func _load_data():
 	var data = file.get_var()
 
 	if data is Dictionary:
-
 		unlocked = data.get(
 			"unlocked",
 			{}
