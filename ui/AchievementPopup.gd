@@ -20,6 +20,15 @@ func _ready() -> void:
 
 
 func show_achievement(data: Dictionary, callback: Callable) -> void:
+	var tree = get_tree()
+	
+	if not tree:
+		printerr("show_achievement() will not work if outside of node tree")
+		return
+	
+	while not is_node_ready():
+		await tree.process_frame
+	
 	done_callback = callback
 
 	title.text = data.get("name", "Achievement")
