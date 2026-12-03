@@ -1,7 +1,7 @@
 SimpleAchievement Plugin - How To Use
 
 From the devs of Hell Jump
-Made by AramCZGames | Godot 4.6+
+Made by Purple Controller | Godot 4.7+
 
 INSTALLATION
 
