@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bykepgm25dcdq"]
+
+[ext_resource type="Script" uid="uid://bse5qtxm2cw8j" path="res://Scripts/main.gd" id="1_r150o"]
+
+[node name="Control" type="Control" unique_id=1205367866]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r150o")
+
+[node name="Title" type="Label" parent="." unique_id=1369779020]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 17.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 33
+text = "SimpleAchievement Test"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=922720177]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -159.5
+offset_top = -112.75
+offset_right = 159.5
+offset_bottom = 112.75
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Unlock" type="Button" parent="VBoxContainer" unique_id=550793911]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Unlock Achievement"
+
+[node name="Progress" type="Button" parent="VBoxContainer" unique_id=964431967]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Progress Achievement"
+
+[node name="Reset" type="Button" parent="VBoxContainer" unique_id=1658842918]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Reset Achievements"
+
+[node name="Viewer" type="Button" parent="VBoxContainer" unique_id=1467443569]
+layout_mode = 2
+size_flags_vertical = 3
+text = "AchievementViewer"
+
+[connection signal="pressed" from="VBoxContainer/Unlock" to="." method="_on_unlock_pressed"]
+[connection signal="pressed" from="VBoxContainer/Progress" to="." method="_on_progress_pressed"]
+[connection signal="pressed" from="VBoxContainer/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="VBoxContainer/Viewer" to="." method="_on_viewer_pressed"]
