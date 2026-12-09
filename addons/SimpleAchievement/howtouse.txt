@@ -67,7 +67,6 @@ This is completely separate from your game's save data.
 
 NOTES
 
-- This plugin is work in progress and will have bugs!
 - Achievement IDs are case sensitive
 - Calling unlockachievement() on an already unlocked achievement does nothing
 - The popup slides in from the bottom left corner
