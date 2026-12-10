@@ -12,7 +12,8 @@
 **From Releases:**
 1. Go to the [releases tab](https://github.com/AramCZGames/SimpleAchievement/releases)
 2. Choose the version you want
-3. Then download the source code of that version if it's .zip or .tar.gz it does not matter
+3. Then download the .zip file
+4. Put it in your addons/ folder in your project
 
 **From Godot Asset Library:**
 
